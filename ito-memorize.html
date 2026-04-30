@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高项十大知识域 · 49过程 ITTO 背诵工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1;
+  --bg-2:#ecebe4;
+  --paper:#ffffff;
+  --ink:#2a2a2e;
+  --ink-soft:#55555c;
+  --ink-mute:#8d8d95;
+  --line:#e6e4dc;
+  --line-2:#d9d6cc;
+  --accent:#1f3a5f;
+  --accent-2:#3a5b87;
+  --gold:#c9a24c;
+  --cream:#fbf7ea;
+  --yellow:#fff7cc;
+  --yellow-border:#e9c84a;
+  --success:#3d7a4a;
+  --danger:#b2433a;
+  --ka-0:#3b4d6e;  /* 整合 */
+  --ka-1:#2f7d5b;  /* 范围 */
+  --ka-2:#c78423;  /* 进度 */
+  --ka-3:#c85a2b;  /* 成本 */
+  --ka-4:#b53a58;  /* 质量 */
+  --ka-5:#6d4ea8;  /* 资源 */
+  --ka-6:#0f8a86;  /* 沟通 */
+  --ka-7:#c74a82;  /* 风险 */
+  --ka-8:#4a5a72;  /* 采购 */
+  --ka-9:#8a6438;  /* 干系人 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);min-height:100vh}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;
+  letter-spacing:0.01em;
+  background-image:
+    radial-gradient(1200px 500px at 10% -10%, rgba(201,162,76,.08), transparent 60%),
+    radial-gradient(900px 400px at 110% 10%, rgba(31,58,95,.06), transparent 60%);
+}
+
+/* ===== Header ===== */
+header{
+  position:relative;
+  padding:40px 24px 32px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0)),
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,.015) 12px 13px);
+}
+header::before{
+  content:"PMP · ITTO";
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  font-family:"JetBrains Mono",monospace;font-size:0.68rem;letter-spacing:.35em;
+  color:var(--ink-mute);
+}
+header h1{
+  font-family:"Noto Serif SC",serif;
+  font-weight:900;font-size:2rem;letter-spacing:.02em;color:var(--ink);
+  margin-bottom:10px;
+}
+header h1 .dot{display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;vertical-align:middle;margin:0 10px 6px}
+header p{font-size:0.82rem;color:var(--ink-soft);letter-spacing:.12em}
+header .rule{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+header .rule .line{flex:0 0 50px;height:1px;background:var(--line-2)}
+header .rule .badge{
+  font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.3em;
+  color:var(--ink-mute);padding:3px 10px;border:1px solid var(--line-2);border-radius:999px;
+}
+
+/* ===== Nav ===== */
+nav{
+  display:flex;justify-content:center;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;overflow-x:auto;
+  padding:0 12px;
+}
+nav::-webkit-scrollbar{height:0}
+/* 当 TAB 数量超过容器宽度时，margin:auto 失效回落为 0，按钮靠左并可横向滚动；容器有余量时则居中 */
+nav button:first-child{margin-left:auto}
+nav button:last-child{margin-right:auto}
+nav button{
+  flex:0 0 auto;padding:14px 18px;border:0;background:transparent;
+  font-family:inherit;font-size:0.88rem;color:var(--ink-soft);cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s ease;
+  letter-spacing:.06em;
+}
+nav button:hover{color:var(--ink)}
+nav button.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.tab-panel{display:none;padding:28px 24px 60px;max-width:1180px;margin:0 auto}
+.tab-panel.active{display:block;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Buttons ===== */
+.btn-toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+/* 模式切换：segmented 分段控件，与下方功能按钮视觉分层 */
+.mode-switch{
+  display:inline-flex;background:var(--paper);border:1px solid var(--line-2);
+  border-radius:999px;padding:4px;margin-bottom:14px;gap:0;
+}
+.mode-switch button{
+  border:0;background:transparent;padding:9px 22px;border-radius:999px;
+  font:inherit;font-size:.85rem;color:var(--ink-soft);cursor:pointer;letter-spacing:.06em;
+  transition:all .18s ease;
+}
+.mode-switch button.active{background:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(28,35,62,.18)}
+.mode-switch button:hover:not(.active){color:var(--accent)}
+.mode-label{
+  font-size:.72rem;color:var(--ink-mute);letter-spacing:.18em;
+  text-transform:uppercase;margin-right:12px;font-family:"JetBrains Mono",monospace;
+  align-self:center;
+}
+.mode-row{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.btn-toolbar button,.btn{
+  padding:9px 18px;border:1px solid var(--line-2);border-radius:999px;
+  background:var(--paper);cursor:pointer;font:inherit;font-size:0.83rem;
+  color:var(--ink);transition:all .18s ease;letter-spacing:.04em;
+}
+.btn-toolbar button:hover,.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn.primary,.btn-toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover,.btn-toolbar button.primary:hover{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+.btn.success{background:var(--success);color:#fff;border-color:var(--success)}
+.btn.success:hover{background:#2e6139;color:#fff;border-color:#2e6139}
+.btn.danger{background:var(--paper);color:var(--danger);border-color:var(--danger)}
+.btn.danger:hover{background:var(--danger);color:#fff}
+
+.score-bar{display:flex;gap:14px;align-items:center;margin-top:14px;font-size:.9rem;font-weight:500;flex-wrap:wrap}
+.score-bar span{
+  background:var(--paper);padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:.82rem;
+}
+
+/* ===== Matrix table ===== */
+.matrix-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px}
+/* table-layout:fixed 让 5 个过程组列严格按设定宽度均分，避免因内容多少导致列宽不均 */
+.matrix-table{border-collapse:separate;border-spacing:0;width:100%;min-width:960px;font-size:.82rem;table-layout:fixed}
+.matrix-table th,.matrix-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center;vertical-align:middle}
+.matrix-table th{
+  background:transparent;color:var(--ink-soft);font-weight:600;
+  position:sticky;top:0;border-bottom:1px solid var(--line-2);
+  font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+}
+/* 第一列（知识域）固定宽度；其余 5 列等分剩余空间 */
+.matrix-table th:first-child,.matrix-table td:first-child{width:150px}
+.matrix-table th:not(:first-child),.matrix-table td:not(:first-child){width:calc((100% - 150px) / 5)}
+.matrix-table th:first-child{text-align:left;padding-left:18px}
+.matrix-table td.ka-cell{
+  font-family:"Noto Serif SC",serif;font-weight:700;text-align:left;
+  padding-left:18px;color:var(--ink);font-size:.9rem;
+  border-right:1px solid var(--line);
+  white-space:nowrap;   /* 避免「项目整合管理」等 7 字知识域名换行 */
+}
+.matrix-table td.ka-cell::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--ka-color,var(--accent));margin-right:10px;vertical-align:middle;
+}
+/* 填空单元格：使用 <input list="process-datalist"> 支持输入过滤，取代原 <select> */
+.matrix-table td .combo-input{
+  width:100%;font-size:.76rem;padding:5px 8px;border-radius:6px;
+  border:1px solid var(--line-2);background:var(--paper);font-family:inherit;
+  color:var(--ink);box-sizing:border-box;margin-bottom:3px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.matrix-table td .combo-input::placeholder{color:var(--ink-mute);font-size:.72rem}
+.matrix-table td .combo-input:focus{outline:none;border-color:var(--accent);background:#fff}
+.matrix-table td .combo-input.correct{background:#e6f1ea;border-color:var(--success);color:var(--success)}
+.matrix-table td .combo-input.wrong{background:#fbeae8;border-color:var(--danger);color:var(--danger)}
+.matrix-table td .combo-input.hint{background:var(--yellow);border-color:var(--yellow-border)}
+
+/* ===== Mask mode: KA overview cards ===== */
+.ka-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-top:4px}
+.ka-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;transition:all .25s ease;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.ka-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,30,50,.06)}
+.ka-card .ka-head{
+  background:var(--ka-color);color:#fff;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:"Noto Serif SC",serif;
+}
+.ka-card .ka-head .ka-title{font-size:1rem;font-weight:700;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px}
+.ka-card .ka-head .ka-title .idx{font-family:"JetBrains Mono",monospace;font-size:.82rem;opacity:.82}
+.ka-card .ka-head .ka-meta{font-family:"JetBrains Mono",monospace;font-size:.72rem;opacity:.9;letter-spacing:.08em}
+.ka-card .ka-body{padding:14px 16px 16px}
+.ka-card .pg-group{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
+.pg-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px 5px 8px;border-radius:999px;cursor:pointer;
+  background:var(--pg-bg,#f4f2ea);color:var(--pg-fg,#595646);
+  border:1px solid transparent;font-size:.82rem;transition:all .2s ease;user-select:none;
+  position:relative;
+}
+.pg-pill .num{
+  font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.7rem;
+  background:rgba(255,255,255,.65);color:inherit;padding:1px 6px;border-radius:999px;
+}
+.pg-pill.masked .name{
+  filter:blur(5px);color:transparent;
+  text-shadow:0 0 10px rgba(0,0,0,.25);
+  transition:filter .3s ease;
+}
+.pg-pill.masked:hover .name{filter:blur(0);color:var(--pg-fg);text-shadow:none}
+.pg-pill:hover{transform:translateY(-1px);border-color:var(--pg-fg)}
+.pg-arrow{color:var(--ink-mute);font-size:.8rem;user-select:none}
+/* PG color families (soft) */
+.pg-c-0{--pg-bg:#e4edf7;--pg-fg:#2c4d76}
+.pg-c-1{--pg-bg:#e4f1e9;--pg-fg:#2f6b46}
+.pg-c-2{--pg-bg:#fbecd9;--pg-fg:#8c5817}
+.pg-c-3{--pg-bg:#f1e6f6;--pg-fg:#6a3a8a}
+.pg-c-4{--pg-bg:#fde3e6;--pg-fg:#a02f43}
+
+/* ===== ITTO Mask mode ===== */
+.itto-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:18px;margin-top:4px}
+.itto-mask-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;transition:all .25s ease;box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.itto-mask-card:hover{box-shadow:0 8px 24px rgba(20,30,50,.06)}
+.itto-mask-head{
+  background:var(--ka-color);color:#fff;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:"Noto Serif SC",serif;
+}
+.itto-mask-head .ka-title{font-size:1rem;font-weight:700;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px}
+.itto-mask-head .ka-title .idx{font-family:"JetBrains Mono",monospace;font-size:.82rem;opacity:.82}
+.itto-mask-head .ka-meta{font-family:"JetBrains Mono",monospace;font-size:.72rem;opacity:.9;letter-spacing:.08em}
+.itto-mask-body{padding:14px 16px 16px}
+.itto-mask-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.itto-mask-row:last-child{margin-bottom:0}
+.itto-mask-label{
+  flex:0 0 auto;font-family:"Noto Serif SC",serif;font-weight:700;font-size:.78rem;
+  padding:5px 10px;border-radius:6px;color:#fff;min-width:58px;text-align:center;
+  letter-spacing:.05em;
+}
+.itto-mask-label b{font-family:"JetBrains Mono",monospace;font-weight:600;margin-left:4px;opacity:.85}
+.itto-label-i{background:#3a5b87}
+.itto-label-t{background:#c78423}
+.itto-label-o{background:#3d7a4a}
+.itto-mask-pills{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.itto-pill{
+  display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid transparent;font-size:.78rem;transition:all .2s ease;user-select:none;
+}
+.itto-pill-i{background:#e4edf7;color:#2c4d76}
+.itto-pill-t{background:#fbecd9;color:#8c5817}
+.itto-pill-o{background:#e4f1e9;color:#2f6b46}
+.itto-pill.masked .name{
+  filter:blur(5px);color:transparent;
+  text-shadow:0 0 10px rgba(0,0,0,.25);
+  transition:filter .3s ease;
+}
+.itto-pill.masked:hover .name{filter:blur(0);color:inherit;text-shadow:none}
+.itto-pill:hover{transform:translateY(-1px);border-color:currentColor}
+
+.mask-toolbar-info{
+  margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.78rem;
+  color:var(--ink-mute);letter-spacing:.08em;
+}
+
+/* ===== Flashcard ===== */
+.flashcard{perspective:1200px;width:100%;max-width:640px;margin:24px auto;height:320px}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer}
+.flashcard-inner.flipped{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:36px;box-shadow:0 8px 30px rgba(20,30,50,.06);
+}
+.flashcard-front{background:var(--paper);border:1px solid var(--line)}
+.flashcard-front::before{
+  content:"";position:absolute;top:14px;left:14px;right:14px;bottom:14px;
+  border:1px dashed var(--line-2);border-radius:12px;pointer-events:none;
+}
+.flashcard-back{background:var(--cream);border:1px solid var(--line);transform:rotateY(180deg);overflow-y:auto}
+.flashcard .q-label{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--ink-mute);margin-bottom:14px;letter-spacing:.2em;text-transform:uppercase}
+.flashcard .q-text{font-family:"Noto Serif SC",serif;font-size:1.5rem;font-weight:700;text-align:center;color:var(--ink);line-height:1.6}
+.flashcard .a-text{font-size:.95rem;text-align:center;line-height:2}
+.flashcard .a-text .ka{color:var(--accent);font-weight:700;font-family:"Noto Serif SC",serif}
+.flashcard .a-text .pg{color:var(--ka-1);font-weight:700;font-family:"Noto Serif SC",serif}
+
+.flash-btns{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.flash-info{text-align:center;font-size:.78rem;color:var(--ink-mute);margin-bottom:8px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em}
+
+/* ===== ITTO ===== */
+.itto-section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.itto-section h3{font-family:"Noto Serif SC",serif;margin-bottom:14px;color:var(--ink);font-weight:700}
+.itto-section h3 b{color:var(--accent)}
+.itto-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:10px}
+.itto-col label{display:block;font-weight:600;margin-bottom:6px;font-size:.82rem;color:var(--ink-soft);letter-spacing:.05em}
+.itto-col .itto-input{
+  width:100%;padding:10px;border:1px solid var(--line-2);border-radius:8px;
+  font-size:.85rem;resize:vertical;font-family:inherit;background:#fafaf6;
+}
+.itto-col .itto-input:focus{outline:none;border-color:var(--accent);background:#fff}
+.itto-col .itto-result{margin-top:6px;font-size:.78rem;font-family:"JetBrains Mono",monospace}
+.itto-col .itto-result .wrong{color:var(--danger)}
+.itto-col .itto-answer{margin-top:8px;font-size:.8rem;color:var(--ink-soft);display:none;line-height:1.8;padding:10px;background:var(--cream);border-radius:8px;border-left:3px solid var(--gold)}
+.itto-col .itto-answer.show{display:block}
+.itto-col .itto-answer b{color:var(--accent)}
+
+.progress-bar{height:4px;background:var(--line);border-radius:2px;margin:18px 0;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+
+/* ===== Tips ===== */
+.tips-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:26px 30px;line-height:1.9;font-size:.92rem;margin-bottom:18px;
+  position:relative;
+}
+.tips-card h3{
+  font-family:"Noto Serif SC",serif;color:var(--ink);margin-bottom:16px;
+  font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px;
+}
+.tips-card h3::before{content:"";width:3px;height:20px;background:var(--gold);border-radius:2px}
+.tip-row{
+  position:relative;margin:10px 0;padding:10px 16px 10px 18px;
+  background:var(--yellow);border-left:4px solid var(--yellow-border);
+  border-radius:8px;
+}
+.tip-row .tip-label{font-weight:700;color:#8c6a15;margin-right:6px}
+.tip-row .kw{
+  display:inline-block;padding:2px 10px;margin:0 3px;border-radius:6px;
+  background:#fff;border:1px solid var(--yellow-border);color:#7a5a10;
+  font-weight:600;font-size:.88rem;
+}
+.tip-row .plus{color:#b58b1d;font-weight:700;margin:0 4px}
+.tips-card .tip-desc{color:var(--ink-soft);margin:6px 0 10px;font-size:.88rem}
+.tips-card ul{padding-left:22px;margin:6px 0 10px}
+.tips-card ul li{margin-bottom:4px;color:var(--ink-soft)}
+.tips-card ul li b{color:var(--ink)}
+
+/* ===== Stats ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.stat-card{
+  background:var(--paper);padding:22px 18px;border:1px solid var(--line);
+  border-radius:14px;text-align:center;position:relative;overflow:hidden;
+}
+.stat-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.stat-card .num{font-family:"Noto Serif SC",serif;font-size:2.2rem;font-weight:900;color:var(--ink);line-height:1}
+.stat-card .label{font-size:.76rem;color:var(--ink-mute);margin-top:8px;letter-spacing:.1em;text-transform:uppercase}
+.stats-ka{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stats-ka h4{font-family:"Noto Serif SC",serif;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.stats-ka .row{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.stats-ka .row:last-child{border-bottom:0}
+.stats-ka .row .name{font-family:"Noto Serif SC",serif;font-weight:700;min-width:120px;color:var(--ink)}
+.stats-ka .row .count{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--ink-mute)}
+.stats-ka .row .procs{font-size:.82rem;color:var(--ink-soft);flex:1}
+
+@media(max-width:640px){
+  header{padding:30px 20px 24px}
+  header h1{font-size:1.4rem}
+  nav button{font-size:.78rem;padding:12px 12px}
+  .tab-panel{padding:20px 14px 40px}
+  .flashcard{height:280px}
+  .tips-card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高项十大知识域<span class="dot"></span>49过程 ITTO 背诵</h1>
+  <p>整合 · 范围 · 进度 · 成本 · 质量 · 资源 · 沟通 · 风险 · 采购 · 干系人</p>
+  <div class="rule"><span class="line"></span><span class="badge">PMBOK 6TH · 10KA · 5PG · 49P</span><span class="line"></span></div>
+</header>
+
+<nav>
+  <button class="active" data-tab="matrix">十域x五过</button>
+  <button data-tab="itto">49过程xITTO</button>
+  <button data-tab="flashcard">闪卡速刷</button>
+  <button data-tab="tips">记忆口诀</button>
+  <button data-tab="stats">学习统计</button>
+</nav>
+
+<div class="tab-panel active" id="tab-matrix"></div>
+<div class="tab-panel" id="tab-flashcard"></div>
+<div class="tab-panel" id="tab-itto"></div>
+<div class="tab-panel" id="tab-tips"></div>
+<div class="tab-panel" id="tab-stats"></div>
+
+<script>
+// ==================== DATA ====================
+const processGroups = ['启动过程组','规划过程组','执行过程组','监控过程组','收尾过程组'];
+const knowledgeAreas = [
+  '项目整合管理','项目范围管理','项目进度管理','项目成本管理',
+  '项目质量管理','项目资源管理','项目沟通管理','项目风险管理',
+  '项目采购管理','项目干系人管理'
+];
+
+// 49 processes: {name, ka(index), pg(index), inputs:[], tools:[], outputs:[]}
+const processes = [
+  // === 整合管理 (ka=0) ===
+  {name:'制定项目章程',ka:0,pg:0,
+    inputs:['立项管理文件','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据收集','人际关系与团队技能'],
+    outputs:['项目章程','假设日志']},
+  {name:'制订项目管理计划',ka:0,pg:1,
+    inputs:['项目章程','其他知识领域规划过程的输出','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据收集','人际关系与团队技能'],
+    outputs:['项目管理计划']},
+  {name:'指导与管理项目工作',ka:0,pg:2,
+    inputs:['项目管理计划','项目文件','批准的变更请求','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','项目管理信息系统'],
+    outputs:['可交付的成果','工作绩效数据','问题日志','变更请求','项目管理计划（更新）','项目文件（更新）','组织过程资产（更新）']},
+  {name:'管理项目知识',ka:0,pg:2,
+    inputs:['项目管理计划','项目文件','可交付的成果','事业环境因素','组织过程资产'],
+    tools:['专家判断','人际关系与团队技能','知识管理','信息管理'],
+    outputs:['经验教训登记册','项目管理计划（更新）','组织过程资产（更新）']},
+  {name:'监控项目工作',ka:0,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效信息','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据分析','决策'],
+    outputs:['工作绩效报告','变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'实施整体变更控制',ka:0,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效报告','变更请求','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据分析','决策','变更控制工具'],
+    outputs:['批准的变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'结束项目或阶段',ka:0,pg:4,
+    inputs:['项目章程','项目管理计划','项目文件','验收的可交付成果','立项管理文件','协议','采购文档','组织过程资产'],
+    tools:['专家判断','会议','数据分析'],
+    outputs:['项目文件（更新）','最终产品、服务或成果','项目最终报告','组织过程资产']},
+
+  // === 范围管理 (ka=1) ===
+  {name:'规划范围管理',ka:1,pg:1,
+    inputs:['项目章程','项目管理计划','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据分析'],
+    outputs:['范围管理计划','需求管理计划']},
+  {name:'收集需求',ka:1,pg:1,
+    inputs:['立项管理文件','项目章程','项目管理计划','项目文件','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据分析','决策','数据表现','人际关系与团队技能','系统交互图','原型法'],
+    outputs:['需求文件','需求跟踪矩阵']},
+  {name:'定义范围',ka:1,pg:1,
+    inputs:['项目章程','项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据分析','决策','人际关系与团队技能','产品分析'],
+    outputs:['项目范围说明书','项目文件（更新）']},
+  {name:'创建WBS',ka:1,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','分解'],
+    outputs:['范围基准','项目文件（更新）']},
+  {name:'确认范围',ka:1,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','核实的可交付成果'],
+    tools:['检查','决策'],
+    outputs:['验收的可交付成果','变更请求','工作绩效信息','项目文件（更新）']},
+  {name:'控制范围',ka:1,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','组织过程资产'],
+    tools:['数据分析'],
+    outputs:['工作绩效信息','变更请求','项目管理计划（更新）','项目文件（更新）']},
+
+  // === 进度管理 (ka=2) ===
+  {name:'规划进度管理',ka:2,pg:1,
+    inputs:['项目章程','项目管理计划','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','数据分析'],
+    outputs:['进度管理计划']},
+  {name:'定义活动',ka:2,pg:1,
+    inputs:['项目管理计划','事业环境因素','组织过程资产'],
+    tools:['专家判断','会议','分解','滚动式规划'],
+    outputs:['活动清单','活动属性','里程碑清单','变更请求','项目管理计划（更新）']},
+  {name:'排列活动顺序',ka:2,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['紧前关系绘图法','箭线图法','确定和整合依赖关系','提前量和滞后量','项目管理信息系统'],
+    outputs:['项目进度网络图','项目文件（更新）']},
+  {name:'估算活动持续时间',ka:2,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','类比估算','参数估算','三点估算','自下而上估算','数据分析','决策','会议'],
+    outputs:['持续时间估算','估算依据','项目文件（更新）']},
+  {name:'制订进度计划',ka:2,pg:1,
+    inputs:['项目管理计划','项目文件','协议','事业环境因素','组织过程资产'],
+    tools:['进度网络分析','关键路径法','资源优化','数据分析','提前量和滞后量','进度压缩','计划评审技术','项目管理信息系统','敏捷或适应型发布规划'],
+    outputs:['进度基准','项目进度计划','进度数据','项目日历','变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'控制进度',ka:2,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','组织过程资产'],
+    tools:['数据分析','关键路径法','项目管理信息系统','资源优化','提前量和滞后量','进度压缩'],
+    outputs:['工作绩效信息','进度预测','变更请求','项目管理计划（更新）','项目文件（更新）']},
+
+  // === 成本管理 (ka=3) ===
+  {name:'规划成本管理',ka:3,pg:1,
+    inputs:['项目章程','项目管理计划','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据分析','会议'],
+    outputs:['成本管理计划']},
+  {name:'估算成本',ka:3,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','类比估算','参数估算','自下而上估算','三点估算','数据分析','项目管理信息系统','决策'],
+    outputs:['成本估算','估算依据','项目文件（更新）']},
+  {name:'制定预算',ka:3,pg:1,
+    inputs:['项目管理计划','可行性研究文件','项目文件','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','成本汇总','数据分析','历史信息审核','资金限制平衡','融资'],
+    outputs:['成本基准','项目资金需求','项目文件（更新）']},
+  {name:'控制成本',ka:3,pg:3,
+    inputs:['项目管理计划','项目资金需求','项目文件','工作绩效数据','组织过程资产'],
+    tools:['专家判断','数据分析','完工尚需绩效指数','项目管理信息系统'],
+    outputs:['工作绩效信息','成本预测','变更请求','项目管理计划（更新）','项目文件（更新）']},
+
+  // === 质量管理 (ka=4) ===
+  {name:'规划质量管理',ka:4,pg:1,
+    inputs:['项目章程','项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','数据分析','决策技术','数据表现','测试与检查的规划','会议'],
+    outputs:['质量管理计划','质量测量指标','项目管理计划（更新）','项目文件（更新）']},
+  {name:'管理质量',ka:4,pg:2,
+    inputs:['项目管理计划','项目文件','组织过程资产'],
+    tools:['数据收集','数据分析','决策技术','数据表现','审计','面向X的设计','问题解决','质量改进方法'],
+    outputs:['质量报告','测试与评估文件','变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'控制质量',ka:4,pg:3,
+    inputs:['项目管理计划','项目文件','可交付成果','工作绩效数据','批准的变更请求','事业环境因素','组织过程资产'],
+    tools:['数据收集','数据分析','检查','测试/产品评估','数据表现','会议'],
+    outputs:['工作绩效信息','质量控制测量结果','核实的可交付成果','变更请求','项目管理计划（更新）','项目文件（更新）']},
+
+  // === 资源管理 (ka=5) ===
+  {name:'规划资源管理',ka:5,pg:1,
+    inputs:['项目章程','项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据表现','组织理论','会议'],
+    outputs:['资源管理计划','团队章程','项目文件（更新）']},
+  {name:'估算活动资源',ka:5,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','自下而上估算','类比估算','参数估算','数据分析','项目管理信息系统','会议'],
+    outputs:['资源需求','估算依据','资源分解结构','项目文件（更新）']},
+  {name:'获取资源',ka:5,pg:2,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['决策','人际关系与团队技能','预分派','虚拟团队'],
+    outputs:['物质资源分配单','项目团队派工单','资源日历','变更请求','项目管理计划（更新）','项目文件（更新）','事业环境因素（更新）','组织过程资产（更新）']},
+  {name:'建设团队',ka:5,pg:2,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['集中办公','虚拟团队','沟通技术','人际关系与团队技能','认可与奖励','培训','个人和团队评估','会议'],
+    outputs:['团队绩效评价','变更请求','项目管理计划（更新）','项目文件（更新）','事业环境因素（更新）','组织过程资产（更新）']},
+  {name:'管理团队',ka:5,pg:2,
+    inputs:['项目管理计划','项目文件','工作绩效报告','团队绩效评价','事业环境因素','组织过程资产'],
+    tools:['人际关系与团队技能','项目管理信息系统'],
+    outputs:['变更请求','项目管理计划（更新）','项目文件（更新）','事业环境因素（更新）']},
+  {name:'控制资源',ka:5,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','协议','组织过程资产'],
+    tools:['数据分析','问题解决','人际关系与团队技能','项目管理信息系统'],
+    outputs:['工作绩效信息','变更请求','项目管理计划（更新）','项目文件（更新）']},
+
+  // === 沟通管理 (ka=6) ===
+  {name:'规划沟通管理',ka:6,pg:1,
+    inputs:['项目章程','项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','沟通需求分析','沟通技术','沟通模型','沟通方法','人际关系与团队技能','数据表现','会议'],
+    outputs:['沟通管理计划','项目管理计划（更新）','项目文件（更新）']},
+  {name:'管理沟通',ka:6,pg:2,
+    inputs:['项目管理计划','项目文件','工作绩效报告','事业环境因素','组织过程资产'],
+    tools:['沟通技术','沟通方法','沟通技能','项目管理信息系统','项目报告','人际关系与团队技能','会议'],
+    outputs:['项目沟通记录','项目管理计划（更新）','项目文件（更新）','组织过程资产（更新）']},
+  {name:'监督沟通',ka:6,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','事业环境因素','组织过程资产'],
+    tools:['专家判断','项目管理信息系统','数据表现','人际关系与团队技能','会议'],
+    outputs:['工作绩效信息','变更请求','项目管理计划（更新）','项目文件（更新）']},
+
+  // === 风险管理 (ka=7) ===
+  {name:'规划风险管理',ka:7,pg:1,
+    inputs:['项目章程','项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据分析','会议'],
+    outputs:['风险管理计划']},
+  {name:'识别风险',ka:7,pg:1,
+    inputs:['项目管理计划','项目文件','采购文档','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','数据分析','人际关系与团队技能','提示清单','会议'],
+    outputs:['风险登记册','风险报告','项目文件（更新）']},
+  {name:'实施定性风险分析',ka:7,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','数据分析','人际关系与团队技能','风险分类','数据表现','会议'],
+    outputs:['项目文件（更新）']},
+  {name:'实施定量风险分析',ka:7,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','人际关系与团队技能','不确定性表现方式','数据分析'],
+    outputs:['项目文件（更新）']},
+  {name:'规划风险应对',ka:7,pg:1,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','人际关系与团队技能','威胁应对策略','机会应对策略','应急应对策略','整体项目风险应对策略','数据分析','决策'],
+    outputs:['变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'实施风险应对',ka:7,pg:2,
+    inputs:['项目管理计划','项目文件','组织过程资产'],
+    tools:['专家判断','人际关系与团队技能','项目管理信息系统'],
+    outputs:['变更请求','项目文件（更新）']},
+  {name:'监督风险',ka:7,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','工作绩效报告'],
+    tools:['数据分析','审计','会议'],
+    outputs:['工作绩效信息','变更请求','项目管理计划（更新）','项目文件（更新）','组织过程资产（更新）']},
+
+  // === 采购管理 (ka=8) ===
+  {name:'规划采购管理',ka:8,pg:1,
+    inputs:['立项管理文件','项目章程','项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','数据分析','供方选择分析','会议'],
+    outputs:['采购管理计划','采购策略','采购工作说明书','招标文件','自制或外购决策','独立成本估算','供方选择标准','变更请求','项目文件（更新）','组织过程资产（更新）']},
+  {name:'实施采购',ka:8,pg:2,
+    inputs:['项目管理计划','项目文件','采购文档','卖方建议书','事业环境因素','组织过程资产'],
+    tools:['专家判断','广告','投标人会议','数据分析','人际关系与团队技能'],
+    outputs:['选定的卖方','协议','变更请求','项目管理计划（更新）','项目文件（更新）','组织过程资产（更新）']},
+  {name:'控制采购',ka:8,pg:3,
+    inputs:['项目管理计划','项目文件','采购文档','协议','工作绩效数据','批准的变更请求','事业环境因素','组织过程资产'],
+    tools:['专家判断','索赔管理','数据分析','检查','审计'],
+    outputs:['采购关闭','采购文档（更新）','工作绩效信息','变更请求','项目管理计划（更新）','项目文件（更新）','组织过程资产（更新）']},
+
+  // === 干系人管理 (ka=9) ===
+  {name:'识别干系人',ka:9,pg:0,
+    inputs:['立项管理文件','项目章程','项目管理计划','项目文件','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','数据分析','数据表现','会议'],
+    outputs:['干系人登记册','变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'规划干系人参与',ka:9,pg:1,
+    inputs:['项目章程','项目管理计划','项目文件','协议','事业环境因素','组织过程资产'],
+    tools:['专家判断','数据收集','数据分析','决策','数据表现','会议'],
+    outputs:['干系人参与计划']},
+  {name:'管理干系人参与',ka:9,pg:2,
+    inputs:['项目管理计划','项目文件','事业环境因素','组织过程资产'],
+    tools:['专家判断','沟通技能','人际关系与团队技能','基本规则','会议'],
+    outputs:['变更请求','项目管理计划（更新）','项目文件（更新）']},
+  {name:'监督干系人参与',ka:9,pg:3,
+    inputs:['项目管理计划','项目文件','工作绩效数据','事业环境因素','组织过程资产'],
+    tools:['数据分析','决策','数据表现','沟通技能','人际关系与团队技能','会议'],
+    outputs:['工作绩效信息','变更请求','项目管理计划（更新）','项目文件（更新）']}
+];
+
+// Build lookup maps
+const matrixMap = {}; // key: "ka,pg" -> [process names]
+processes.forEach(p => {
+  const key = p.ka+','+p.pg;
+  if(!matrixMap[key]) matrixMap[key]=[];
+  matrixMap[key].push(p.name);
+});
+
+// ==================== TAB SWITCHING ====================
+const tabs = document.querySelectorAll('nav button');
+const panels = document.querySelectorAll('.tab-panel');
+tabs.forEach(btn => {
+  btn.addEventListener('click',()=>{
+    tabs.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    panels.forEach(p=>p.classList.remove('active'));
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='flashcard') startFlashcard();
+    if(btn.dataset.tab==='itto') renderItto();
+    if(btn.dataset.tab==='tips') renderTips();
+    if(btn.dataset.tab==='stats') renderStats();
+  });
+});
+
+// ==================== MODE 1: MATRIX ====================
+let matrixMode = 'fill'; // 'fill' | 'mask'
+
+function renderMatrix(hint=false){
+  const isMask = matrixMode==='mask';
+  // 第一行：练习方式切换（模式类）
+  let html = '<div class="mode-row">';
+  html += '<span class="mode-label">练习方式</span>';
+  html += '<div class="mode-switch">';
+  html += '<button class="'+(!isMask?'active':'')+'" onclick="switchMatrixMode(\'fill\')">矩阵填空</button>';
+  html += '<button class="'+(isMask?'active':'')+'" onclick="switchMatrixMode(\'mask\')">蒙版背诵</button>';
+  html += '</div></div>';
+  // 第二行：当前模式的功能按钮
+  html += '<div class="btn-toolbar">';
+  if(isMask){
+    html += '<button class="success" onclick="revealAllMask()">全部显示</button>';
+    html += '<button onclick="resetMask()">重新遮盖</button>';
+    html += '<span class="mask-toolbar-info" id="mask-count">已揭开 0 / 49</span>';
+  } else {
+    html += '<button onclick="renderMatrix(true)">'+(hint?'隐藏首字提示':'显示首字提示')+'</button>';
+    html += '<button class="success" onclick="checkMatrix()">检查答案</button>';
+    html += '<button onclick="fillMatrixAll()">自动填充</button>';
+  }
+  html += '</div>';
+  html += '<div class="score-bar" id="matrix-score"></div>';
+
+  if(isMask){
+    // 知识域卡片视图（参考截图风格）
+    html += '<div class="ka-cards">';
+    knowledgeAreas.forEach((ka,kaIdx)=>{
+      const kaProcs = processes.filter(p=>p.ka===kaIdx);
+      // 按过程组分布统计
+      const byPg={};
+      kaProcs.forEach(p=>{byPg[p.pg]=(byPg[p.pg]||0)+1;});
+      const layout = Object.keys(byPg).sort().map(pg=>{
+        const name = processGroups[pg].replace('过程组','');
+        return byPg[pg]+name;
+      }).join('+');
+      html += '<div class="ka-card" style="--ka-color:var(--ka-'+kaIdx+')">';
+      html += '<div class="ka-head">';
+      html += '<div class="ka-title"><span class="idx">0'+(kaIdx+1)+'</span>'+ka+'</div>';
+      html += '<div class="ka-meta">'+kaProcs.length+'个 · '+layout+'</div>';
+      html += '</div>';
+      html += '<div class="ka-body"><div class="pg-group">';
+      kaProcs.forEach((p,i)=>{
+        const gIdx = processes.indexOf(p);
+        const pillId = 'pill-'+kaIdx+'-'+i;
+        if(i>0) html += '<span class="pg-arrow">→</span>';
+        html += '<span class="pg-pill pg-c-'+p.pg+' masked" id="'+pillId+'" onclick="toggleMaskPill(\''+pillId+'\')">';
+        html += '<span class="num">'+(i+1)+'</span>';
+        html += '<span class="name">'+p.name+'</span>';
+        html += '</span>';
+      });
+      html += '</div></div></div>';
+    });
+    html += '</div>';
+  } else {
+    // 填空表格视图
+    html += '<div class="matrix-wrap"><table class="matrix-table"><thead><tr><th>知识域 \\ 过程组</th>';
+    processGroups.forEach(pg=>{html+='<th>'+pg.replace('过程组','')+'</th>';});
+    html += '</tr></thead><tbody>';
+
+    const allProcessNames = processes.map(p=>p.name);
+    const shuffledNames = [...allProcessNames].sort(()=>Math.random()-0.5);
+
+    knowledgeAreas.forEach((ka,kaIdx)=>{
+      html += '<tr><td class="ka-cell" style="--ka-color:var(--ka-'+kaIdx+')">'+ka+'</td>';
+      processGroups.forEach((pg,pgIdx)=>{
+        const key = kaIdx+','+pgIdx;
+        const correct = matrixMap[key] || [];
+        const count = correct.length;
+        const cellId = 'cell-'+kaIdx+'-'+pgIdx;
+        if(count===0){
+          html += '<td style="color:#ccc">—</td>';
+        } else {
+          let hintText = '';
+          if(hint && correct.length>0){
+            hintText = ' · '+correct.map(n=>n.charAt(0)).join('、');
+          }
+          html += '<td><div style="font-family:JetBrains Mono,monospace;font-size:.68rem;color:var(--ink-mute);margin-bottom:4px;letter-spacing:.08em">'+count+' item'+(count>1?'s':'')+hintText+'</div>';
+          for(let i=0;i<count;i++){
+            // 用 input+datalist 代替 select，支持输入快速筛选；共享同一个 datalist
+            html += '<input list="process-datalist" id="'+cellId+'-'+i+'" class="combo-input" autocomplete="off" placeholder="— 请选择/输入 —">';
+          }
+          html += '</td>';
+        }
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    // 共享的过程名 datalist，输入框可基于该列表做过滤建议
+    html += '<datalist id="process-datalist">';
+    shuffledNames.forEach(n=>{ html += '<option value="'+n+'">'; });
+    html += '</datalist>';
+    html += '</div>';
+  }
+  document.getElementById('tab-matrix').innerHTML = html;
+  if(isMask) updateMaskCount();
+}
+
+function switchMatrixMode(mode){
+  matrixMode = mode;
+  renderMatrix();
+}
+
+// Mask mode functions
+function toggleMaskPill(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('masked');
+  updateMaskCount();
+}
+function revealMaskCell(cellId){
+  const cell = document.getElementById(cellId);
+  if(!cell || cell.classList.contains('revealed')) return;
+  cell.classList.add('revealed');
+  updateMaskCount();
+}
+
+function revealAllMask(){
+  document.querySelectorAll('.pg-pill').forEach(c=>c.classList.remove('masked'));
+  document.querySelectorAll('.mask-cell').forEach(c=>c.classList.add('revealed'));
+  updateMaskCount();
+}
+
+function resetMask(){
+  document.querySelectorAll('.pg-pill').forEach(c=>c.classList.add('masked'));
+  document.querySelectorAll('.mask-cell').forEach(c=>c.classList.remove('revealed'));
+  updateMaskCount();
+}
+
+function updateMaskCount(){
+  const pills = document.querySelectorAll('.pg-pill');
+  if(pills.length>0){
+    const revealed = document.querySelectorAll('.pg-pill:not(.masked)').length;
+    const el = document.getElementById('mask-count');
+    if(el) el.textContent = '已揭开 '+revealed+' / '+pills.length;
+    return;
+  }
+  const total = document.querySelectorAll('.mask-cell').length;
+  const revealed = document.querySelectorAll('.mask-cell.revealed').length;
+  const el = document.getElementById('mask-count');
+  if(el) el.textContent = '已揭开 '+revealed+' / '+total;
+}
+
+// Fill mode functions
+function checkMatrix(){
+  let correct=0,total=0;
+  knowledgeAreas.forEach((ka,kaIdx)=>{
+    processGroups.forEach((pg,pgIdx)=>{
+      const key = kaIdx+','+pgIdx;
+      const expected = matrixMap[key] || [];
+      for(let i=0;i<expected.length;i++){
+        total++;
+        const sel = document.getElementById('cell-'+kaIdx+'-'+pgIdx+'-'+i);
+        if(!sel) continue;
+        sel.classList.remove('correct','wrong','hint');
+        if(sel.value===expected[i]){
+          sel.classList.add('correct');
+          correct++;
+        } else if(sel.value===''){
+          sel.classList.add('hint');
+        } else {
+          sel.classList.add('wrong');
+        }
+      }
+    });
+  });
+  document.getElementById('matrix-score').innerHTML = '<span>得分: '+correct+'/'+total+' ('+Math.round(correct/total*100)+'%)</span>';
+  saveProgress('matrix',{correct,total,ts:Date.now()});
+}
+
+function fillMatrixAll(){
+  knowledgeAreas.forEach((ka,kaIdx)=>{
+    processGroups.forEach((pg,pgIdx)=>{
+      const key = kaIdx+','+pgIdx;
+      const expected = matrixMap[key] || [];
+      expected.forEach((name,i)=>{
+        const sel = document.getElementById('cell-'+kaIdx+'-'+pgIdx+'-'+i);
+        if(sel) sel.value = name;
+      });
+    });
+  });
+}
+
+// ==================== MODE 2: FLASHCARD ====================
+let fcMode = 'process-to-kapg'; // 'process-to-kapg' | 'kapg-to-process' | 'process-to-itto'
+let fcQueue = [];
+let fcIndex = 0;
+let fcFlipped = false;
+let fcWrong = JSON.parse(localStorage.getItem('pm_fc_wrong')||'[]');
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+
+function startFlashcard(){
+  if(fcQueue.length===0 || fcIndex>=fcQueue.length){
+    fcQueue = shuffle([...processes]);
+    fcIndex = 0;
+    fcFlipped = false;
+  }
+  renderFlashcard();
+}
+
+function renderFlashcard(){
+  const p = fcQueue[fcIndex];
+  let frontHtml = '';
+  let backHtml = '';
+
+  if(fcMode==='process-to-kapg'){
+    frontHtml = '<div class="q-label">这个过程属于哪个知识域和过程组？</div><div class="q-text">'+p.name+'</div>';
+    backHtml = '<div class="a-text"><span class="ka">'+knowledgeAreas[p.ka]+'</span><br>→<br><span class="pg">'+processGroups[p.pg]+'</span></div>';
+  } else if(fcMode==='kapg-to-process'){
+    frontHtml = '<div class="q-label">以下知识域+过程组包含哪些过程？</div><div class="q-text"><span class="ka">'+knowledgeAreas[p.ka]+'</span><br>→<br><span class="pg">'+processGroups[p.pg]+'</span></div>';
+    const allInCell = matrixMap[p.ka+','+p.pg] || [];
+    backHtml = '<div class="a-text">'+allInCell.map((n,i)=>(i+1)+'. '+n).join('<br>')+'</div>';
+  } else {
+    frontHtml = '<div class="q-label">这个过程的ITTO是什么？</div><div class="q-text">'+p.name+'</div>';
+    backHtml = '<div class="a-text" style="text-align:left;font-size:0.82rem">'+
+      '<b>输入('+p.inputs.length+'):</b> '+p.inputs.join('、')+'<br><br>'+
+      '<b>工具('+p.tools.length+'):</b> '+p.tools.join('、')+'<br><br>'+
+      '<b>输出('+p.outputs.length+'):</b> '+p.outputs.join('、')+
+      '</div>';
+  }
+
+  let html = '<div class="flash-info">卡片 '+(fcIndex+1)+'/'+fcQueue.length;
+  if(fcWrong.length>0) html += ' | <span style="color:#c62828">错题本: '+fcWrong.length+'题</span>';
+  html += '</div>';
+
+  html += '<div class="btn-toolbar" style="justify-content:center">';
+  html += '<button onclick="setFCMode(\'process-to-kapg\')" '+(fcMode==='process-to-kapg'?'class="primary"':'')+'>过程→领域+过程组</button>';
+  html += '<button onclick="setFCMode(\'kapg-to-process\')" '+(fcMode==='kapg-to-process'?'class="primary"':'')+'>领域+过程组→过程</button>';
+  html += '<button onclick="setFCMode(\'process-to-itto\')" '+(fcMode==='process-to-itto'?'class="primary"':'')+'>过程→ITTO</button>';
+  html += '</div>';
+
+  html += '<div class="flashcard" onclick="flipCard()"><div class="flashcard-inner'+(fcFlipped?' flipped':'')+'" id="fc-inner">';
+  html += '<div class="flashcard-front">'+frontHtml+'<div style="margin-top:16px;font-size:0.75rem;color:#999">点击翻转查看答案</div></div>';
+  html += '<div class="flashcard-back">'+backHtml+'</div>';
+  html += '</div></div>';
+
+  html += '<div class="flash-btns">';
+  html += '<button class="btn danger" onclick="fcMarkWrong()">✗ 不会</button>';
+  html += '<button class="btn success" onclick="fcMarkCorrect()">✓ 会了</button>';
+  html += '<button class="btn" onclick="fcPrev()">◀ 上一题</button>';
+  html += '<button class="btn" onclick="fcNext()">下一题 ▶</button>';
+  if(fcWrong.length>0) html += '<button class="btn" onclick="fcReviewWrong()">📋 复习错题 ('+fcWrong.length+')</button>';
+  html += '</div>';
+
+  document.getElementById('tab-flashcard').innerHTML = html;
+}
+
+function flipCard(){
+  fcFlipped = !fcFlipped;
+  document.getElementById('fc-inner').classList.toggle('flipped',fcFlipped);
+}
+function setFCMode(m){fcMode=m;fcQueue=shuffle([...processes]);fcIndex=0;fcFlipped=false;renderFlashcard();}
+function fcMarkWrong(){
+  const pid = fcQueue[fcIndex].name;
+  if(!fcWrong.includes(pid)){fcWrong.push(pid);localStorage.setItem('pm_fc_wrong',JSON.stringify(fcWrong));}
+  fcNext();
+}
+function fcMarkCorrect(){
+  const pid = fcQueue[fcIndex].name;
+  fcWrong = fcWrong.filter(x=>x!==pid);
+  localStorage.setItem('pm_fc_wrong',JSON.stringify(fcWrong));
+  fcNext();
+}
+function fcNext(){
+  fcIndex++;
+  if(fcIndex>=fcQueue.length){fcQueue=shuffle([...processes]);fcIndex=0;}
+  fcFlipped=false;
+  renderFlashcard();
+}
+function fcPrev(){
+  fcIndex = (fcIndex-1+fcQueue.length)%fcQueue.length;
+  fcFlipped=false;
+  renderFlashcard();
+}
+function fcReviewWrong(){
+  if(fcWrong.length===0){alert('没有错题！');return;}
+  fcQueue = processes.filter(p=>fcWrong.includes(p.name));
+  fcIndex=0;fcFlipped=false;
+  renderFlashcard();
+}
+// ==================== MODE 3: ITTO DEEP TEST ====================
+let ittoMode = 'all'; // 'all' | ka index
+let ittoQueue = [];
+let ittoIdx = 0;
+let ittoDisplayMode = 'dictation'; // 'dictation' | 'mask'
+let ittoKaFilter = 'all';
+
+// 统一入口：根据 ittoDisplayMode 分发到听写默写或蒙版速记
+function renderItto(){
+  if(ittoDisplayMode==='mask'){
+    renderIttoMask();
+  } else {
+    startIttoTest(ittoKaFilter);
+  }
+}
+
+function switchIttoDisplayMode(mode){
+  ittoDisplayMode = mode;
+  renderItto();
+}
+
+function setIttoKaFilter(filter){
+  ittoKaFilter = filter;
+  if(ittoDisplayMode==='dictation'){
+    startIttoTest(filter);
+  } else {
+    renderIttoMask();
+  }
+}
+
+// 模式切换行（共用：听写默写 / 蒙版速记）
+function ittoModeSwitchHtml(){
+  const isMask = ittoDisplayMode==='mask';
+  let h = '<div class="mode-row">';
+  h += '<span class="mode-label">练习方式</span>';
+  h += '<div class="mode-switch">';
+  h += '<button class="'+(!isMask?'active':'')+'" onclick="switchIttoDisplayMode(\'dictation\')">听写默写</button>';
+  h += '<button class="'+(isMask?'active':'')+'" onclick="switchIttoDisplayMode(\'mask\')">蒙版速记</button>';
+  h += '</div></div>';
+  return h;
+}
+
+// 知识域过滤按钮（共用）
+function ittoKaFilterHtml(){
+  const filter = ittoKaFilter;
+  let h = '<div class="btn-toolbar">';
+  h += '<button onclick="setIttoKaFilter(\'all\')" '+(filter==='all'?'class="primary"':'')+'>全部领域</button>';
+  knowledgeAreas.forEach((ka,i)=>{
+    const isActive = (filter===i || filter===String(i));
+    h += '<button onclick="setIttoKaFilter(\''+i+'\')" '+(isActive?'class="primary"':'')+'>'+ka.replace('项目','').replace('管理','')+'</button>';
+  });
+  h += '</div>';
+  return h;
+}
+
+function startIttoTest(kaFilter){
+  ittoKaFilter = kaFilter;
+  ittoMode = kaFilter==='all'?'all':parseInt(kaFilter);
+  ittoQueue = shuffle(ittoMode==='all'?[...processes]:processes.filter(p=>p.ka===ittoMode));
+  ittoIdx = 0;
+  renderIttoTest();
+}
+
+function renderIttoTest(){
+  if(ittoQueue.length===0){startIttoTest('all');return;}
+  const p = ittoQueue[ittoIdx];
+  let html = ittoModeSwitchHtml();
+  html += ittoKaFilterHtml();
+
+  html += '<div class="progress-bar"><div class="progress-bar-fill" style="width:'+((ittoIdx)/ittoQueue.length*100)+'%"></div></div>';
+  html += '<div class="itto-section">';
+  html += '<h3>第'+(ittoIdx+1)+'/'+ittoQueue.length+'题：<b>'+p.name+'</b> <span style="font-size:0.8rem;color:#666">（'+knowledgeAreas[p.ka]+' · '+processGroups[p.pg]+'）</span></h3>';
+  html += '<div class="itto-row">';
+  html += '<div class="itto-col"><label>输入（'+p.inputs.length+'项）</label><textarea class="itto-input" id="itto-inputs" placeholder="每行一个，或用、分隔..."></textarea><div class="itto-result" id="itto-inputs-result"></div><div class="itto-answer" id="itto-inputs-answer"></div></div>';
+  html += '<div class="itto-col"><label>工具与技术（'+p.tools.length+'项）</label><textarea class="itto-input" id="itto-tools" placeholder="每行一个，或用、分隔..."></textarea><div class="itto-result" id="itto-tools-result"></div><div class="itto-answer" id="itto-tools-answer"></div></div>';
+  html += '<div class="itto-col"><label>输出（'+p.outputs.length+'项）</label><textarea class="itto-input" id="itto-outputs" placeholder="每行一个，或用、分隔..."></textarea><div class="itto-result" id="itto-outputs-result"></div><div class="itto-answer" id="itto-outputs-answer"></div></div>';
+  html += '</div></div>';
+
+  html += '<div class="flash-btns">';
+  html += '<button class="btn success" onclick="checkItto()">✓ 提交检查</button>';
+  html += '<button class="btn" onclick="showIttoAnswers()">👁 显示答案</button>';
+  html += '<button class="btn" onclick="ittoPrev()">◀ 上一题</button>';
+  html += '<button class="btn" onclick="ittoNext()">下一题 ▶</button>';
+  html += '</div>';
+  html += '<div id="itto-total-score" style="text-align:center;margin-top:10px;font-weight:700"></div>';
+
+  document.getElementById('tab-itto').innerHTML = html;
+}
+
+function parseUserInput(val){
+  return val.split(/[\n、,，;；]+/).map(s=>s.trim()).filter(s=>s.length>0);
+}
+
+function fuzzyMatch(userItems, correctItems){
+  let matched=[], missed=[];
+  correctItems.forEach(c=>{
+    let found=false;
+    for(let u of userItems){
+      if(c.includes(u)||u.includes(c)||c.replace(/[（(].*?[）)]/g,'')===u.replace(/[（(].*?[）)]/g,'')){
+        found=true;matched.push(c);break;
+      }
+    }
+    if(!found) missed.push(c);
+  });
+  let extra = userItems.filter(u=>!correctItems.some(c=>u.includes(c)||c.includes(u)));
+  return {matched,missed,extra};
+}
+
+function checkItto(){
+  const uInputs = parseUserInput(document.getElementById('itto-inputs').value);
+  const uTools = parseUserInput(document.getElementById('itto-tools').value);
+  const uOutputs = parseUserInput(document.getElementById('itto-outputs').value);
+
+  const p = ittoQueue[ittoIdx];
+  const cols = [
+    {id:'inputs',user:uInputs,correct:p.inputs},
+    {id:'tools',user:uTools,correct:p.tools},
+    {id:'outputs',user:uOutputs,correct:p.outputs}
+  ];
+  let totalCorrect=0,totalItems=0;
+
+  cols.forEach(col=>{
+    const r = fuzzyMatch(col.user, col.correct);
+    totalCorrect += r.matched.length;
+    totalItems += col.correct.length;
+    const resultEl = document.getElementById('itto-'+col.id+'-result');
+    const answerEl = document.getElementById('itto-'+col.id+'-answer');
+    let resHtml = '✓'+r.matched.length+'个 ';
+    if(r.missed.length>0) resHtml += '<span class="wrong">漏'+r.missed.length+'个</span> ';
+    if(r.extra.length>0) resHtml += '<span class="wrong">多'+r.extra.length+'个</span>';
+    resultEl.innerHTML = resHtml;
+    let ansHtml = '<b>标准答案：</b><br>';
+    col.correct.forEach((c,i)=>{ansHtml+=(i+1)+'. '+c+'<br>';});
+    answerEl.innerHTML = ansHtml;
+    answerEl.classList.add('show');
+  });
+
+  document.getElementById('itto-total-score').innerHTML = '本轮得分: '+totalCorrect+'/'+totalItems+' ('+Math.round(totalCorrect/totalItems*100)+'%)';
+}
+
+function showIttoAnswers(){
+  const p = ittoQueue[ittoIdx];
+  ['inputs','tools','outputs'].forEach(col=>{
+    const answerEl = document.getElementById('itto-'+col+'-answer');
+    let ansHtml = '<b>标准答案：</b><br>';
+    p[col].forEach((c,i)=>{ansHtml+=(i+1)+'. '+c+'<br>';});
+    answerEl.innerHTML = ansHtml;
+    answerEl.classList.toggle('show');
+  });
+}
+
+function ittoNext(){
+  ittoIdx++;
+  if(ittoIdx>=ittoQueue.length){ittoQueue=shuffle(ittoMode==='all'?[...processes]:processes.filter(p=>p.ka===ittoMode));ittoIdx=0;}
+  renderIttoTest();
+}
+function ittoPrev(){
+  ittoIdx=(ittoIdx-1+ittoQueue.length)%ittoQueue.length;
+  renderIttoTest();
+}
+
+// ==================== MODE 3B: ITTO MASK (蒙版速记) ====================
+function renderIttoMask(){
+  const filter = ittoKaFilter;
+  const list = filter==='all' ? processes : processes.filter(p=>p.ka===parseInt(filter));
+
+  let html = ittoModeSwitchHtml();
+  html += ittoKaFilterHtml();
+
+  // 蒙版控制工具栏
+  html += '<div class="btn-toolbar">';
+  html += '<button class="success" onclick="revealAllItto()">全部显示</button>';
+  html += '<button onclick="resetIttoMask()">重新遮盖</button>';
+  html += '<span class="mask-toolbar-info" id="itto-mask-count">已揭开 0 / 0</span>';
+  html += '</div>';
+
+  // 过程卡片
+  html += '<div class="itto-cards">';
+  list.forEach(p=>{
+    const pIdx = processes.indexOf(p);
+    html += '<div class="itto-mask-card" style="--ka-color:var(--ka-'+p.ka+')">';
+    html += '<div class="itto-mask-head">';
+    html += '<div class="ka-title"><span class="idx">'+String(pIdx+1).padStart(2,'0')+'</span>'+p.name+'</div>';
+    html += '<div class="ka-meta">'+knowledgeAreas[p.ka].replace('项目','').replace('管理','')+' · '+processGroups[p.pg].replace('过程组','')+'</div>';
+    html += '</div>';
+    html += '<div class="itto-mask-body">';
+    const cols = [
+      {label:'输入', items:p.inputs, cls:'i'},
+      {label:'工具', items:p.tools, cls:'t'},
+      {label:'输出', items:p.outputs, cls:'o'}
+    ];
+    cols.forEach(col=>{
+      html += '<div class="itto-mask-row">';
+      html += '<span class="itto-mask-label itto-label-'+col.cls+'">'+col.label+' <b>'+col.items.length+'</b></span>';
+      html += '<div class="itto-mask-pills">';
+      col.items.forEach((item,i)=>{
+        const pillId = 'itto-pill-'+pIdx+'-'+col.cls+'-'+i;
+        html += '<span class="itto-pill itto-pill-'+col.cls+' masked" id="'+pillId+'" onclick="toggleIttoPill(\''+pillId+'\')"><span class="name">'+item+'</span></span>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  html += '</div>';
+
+  document.getElementById('tab-itto').innerHTML = html;
+  updateIttoMaskCount();
+}
+
+function toggleIttoPill(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('masked');
+  updateIttoMaskCount();
+}
+function revealAllItto(){
+  document.querySelectorAll('.itto-pill').forEach(c=>c.classList.remove('masked'));
+  updateIttoMaskCount();
+}
+function resetIttoMask(){
+  document.querySelectorAll('.itto-pill').forEach(c=>c.classList.add('masked'));
+  updateIttoMaskCount();
+}
+function updateIttoMaskCount(){
+  const all = document.querySelectorAll('.itto-pill');
+  const el = document.getElementById('itto-mask-count');
+  if(!el) return;
+  if(all.length===0){ el.textContent = '已揭开 0 / 0'; return; }
+  const revealed = document.querySelectorAll('.itto-pill:not(.masked)').length;
+  el.textContent = '已揭开 '+revealed+' / '+all.length;
+}
+
+// ==================== MODE 5: MEMORY TIPS ====================
+function renderTips(){
+  let html = '<div class="tips-card">';
+  html += '<h3>背诵口诀与技巧</h3>';
+
+  html += '<div class="tip-row"><span class="tip-label">启动</span>最少只有2个： <span class="kw">制定项目章程</span> <span class="plus">+</span> <span class="kw">识别干系人</span></div>';
+
+  html += '<div class="tip-row"><span class="tip-label">收尾</span>最简只有1个： <span class="kw">结束项目或阶段</span></div>';
+
+  html += '<div class="tip-row"><span class="tip-label">规划</span>记忆法：除整合外，每个领域都以 <span class="kw">规划 XX 管理</span> 开头，然后按逻辑链条展开</div>';
+
+  html += '<div class="tip-row"><span class="tip-label">执行</span>关键字 = <span class="kw">管理</span> <span class="plus">+</span> <span class="kw">实施</span> 。“实施”只有2个：实施风险应对、实施采购</div>';
+
+  html += '<div class="tip-row"><span class="tip-label">监控</span>关键字 = <span class="kw">控制</span> <span class="plus">+</span> <span class="kw">监督</span> 。沟通 / 风险 / 干系人用“监督”（你控制不了人心、风险和言论）</div>';
+
+  html += '<div class="tip-row"><span class="tip-label">数字速记</span>整呈7=贯穿全程唯一 | 范围6/进度6/资源6=三兄弟 | 成本4/干系人4=一对 | 质量3/沟通3/采购3=三胞胎 | 风险7=和整合并列最多</div>';
+
+  html += '</div>';
+
+  // ITTO pattern tips
+  html += '<div class="tips-card">';
+  html += '<h3>ITTO 高频考点</h3>';
+  html += '<p class="tip-desc"><b style="color:var(--ink)">专家判断</b>：49个过程中，绝大多数都有“专家判断”作为工具。</p>';
+  html += '<p class="tip-desc"><b style="color:var(--ink)">会议</b>：大部分过程都有“会议”作为工具，除了少数（排列活动顺序、估算活动持续时间、制订进度计划、控制进度、估算成本、制定预算、控制成本等）。</p>';
+  html += '<p class="tip-desc"><b style="color:var(--ink)">数据分析</b>：监控过程组几乎都有。</p>';
+  html += '<p class="tip-desc"><b style="color:var(--ink)">项目管理信息系统</b>：执行和监控过程常用。</p>';
+  html += '<p class="tip-desc"><b style="color:var(--ink)">万能输出</b>：变更请求、项目管理计划（更新）、项目文件（更新）。</p>';
+  html += '</div>';
+
+  // 规划类与执行/监控分类
+  html += '<div class="tips-card">';
+  html += '<h3>过程分类回忆</h3>';
+  html += '<p><b>执行 · 管理类：</b></p>';
+  html += '<ul><li>指导与管理项目工作、管理项目知识、管理质量、管理团队、管理沟通、管理干系人参与、建设团队、获取资源</li></ul>';
+  html += '<p><b>执行 · 实施类（仅 2 个）：</b></p>';
+  html += '<ul><li>实施风险应对、实施采购</li></ul>';
+  html += '<p><b>监控 · 监督类（3 个）：</b></p>';
+  html += '<ul><li>监督沟通、监督风险、监督干系人参与</li></ul>';
+  html += '<p><b>监控 · 控制类（9 个）：</b></p>';
+  html += '<ul><li>监控项目工作、实施整体变更控制、控制范围、确认范围、控制进度、控制成本、控制质量、控制资源、控制采购</li></ul>';
+  html += '</div>';
+
+  document.getElementById('tab-tips').innerHTML = html;
+}
+
+// ==================== MODE 6: STATS ====================
+function renderStats(){
+  const allData = JSON.parse(localStorage.getItem('pm_all_progress')||'{}');
+  let html = '<div class="stats-grid">';
+  html += '<div class="stat-card"><div class="num">'+processes.length+'</div><div class="label">总过程数</div></div>';
+  html += '<div class="stat-card"><div class="num">'+knowledgeAreas.length+'</div><div class="label">知识域</div></div>';
+  html += '<div class="stat-card"><div class="num">'+processGroups.length+'</div><div class="label">过程组</div></div>';
+  html += '<div class="stat-card" style="--c:var(--danger)"><div class="num" style="color:var(--danger)">'+fcWrong.length+'</div><div class="label">闪卡错题</div></div>';
+  if(allData.matrix && allData.matrix.ts){
+    html += '<div class="stat-card"><div class="num">'+(allData.matrix.correct||0)+'<span style="font-size:1rem;color:var(--ink-mute)">/'+(allData.matrix.total||0)+'</span></div><div class="label">最近矩阵得分</div></div>';
+  }
+  html += '</div>';
+
+  // Progress by knowledge area
+  html += '<div class="stats-ka"><h4>知识域概览</h4>';
+  knowledgeAreas.forEach((ka,i)=>{
+    const kaProcs = processes.filter(p=>p.ka===i);
+    html += '<div class="row"><span class="name" style="color:var(--ka-'+i+')">'+ka+'</span>';
+    html += '<span class="count">'+kaProcs.length+' items</span>';
+    html += '<span class="procs">'+kaProcs.map(p=>p.name).join(' · ')+'</span></div>';
+  });
+  html += '</div>';
+
+  html += '<div class="btn-toolbar" style="margin-top:18px">';
+  html += '<button class="danger" onclick="resetAll()">清除所有记录</button>';
+  html += '</div>';
+
+  document.getElementById('tab-stats').innerHTML = html;
+}
+
+function saveProgress(type,data){
+  let all = JSON.parse(localStorage.getItem('pm_all_progress')||'{}');
+  all[type] = data;
+  localStorage.setItem('pm_all_progress',JSON.stringify(all));
+}
+
+function resetAll(){
+  if(confirm('确定要清除所有学习记录和错题吗？此操作不可恢复！')){
+    localStorage.removeItem('pm_all_progress');
+    localStorage.removeItem('pm_fc_wrong');
+    fcWrong=[];
+    renderStats();
+    alert('已清除');
+  }
+}
+
+// ==================== INIT ====================
+function init(){
+  renderMatrix();
+  renderFreeRecall();
+  renderTips();
+}
+
+init();
+</script>
+</body>
+</html>
